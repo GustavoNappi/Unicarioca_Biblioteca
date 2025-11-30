@@ -2,25 +2,48 @@ import axios from "axios";
 
 const BASE_URL = "http://localhost:3000"
 
+// Configurar timeout para requisições
+const apiClient = axios.create({
+  baseURL: BASE_URL,
+  timeout: 10000, // 10 segundos
+});
+
+// Interceptor para tratamento de erros globais
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    // Se não houver resposta do servidor (erro de rede)
+    if (!error.response) {
+      error.response = {
+        status: 0,
+        data: {
+          mensagem: 'Erro de conexão. Verifique se o servidor está rodando e tente novamente.',
+        },
+      };
+    }
+    return Promise.reject(error);
+  }
+);
+
 export class LivrosService{
     static getLivros(){
-        return axios.get(BASE_URL+'/livros');
+        return apiClient.get('/livros');
     }
 
     static getLivro(id){
-        return axios.get(`${BASE_URL}/livros/${id}`);
+        return apiClient.get(`/livros/${id}`);
     }
 
     static createLivro(body){
-        return axios.post(`${BASE_URL}/livros`,body);
+        return apiClient.post('/livros', body);
     }
 
-    static updateLivro(id,body){
-        return axios.put(`${BASE_URL}/livros/${id}`,body);
+    static updateLivro(id, body){
+        return apiClient.put(`/livros/${id}`, body);
     }
 
     static deleteLivro(id){
-        return axios.delete(`${BASE_URL}/livros/${id}`);
+        return apiClient.delete(`/livros/${id}`);
     }
     
 }

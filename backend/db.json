@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "e450c675-8148-4c4f-bda9-2c77530c9092",
+    "titulo": "Don quixote",
+    "num_paginas": 30,
+    "isbn": "888888888888888",
+    "editora": "Teste"
+  },
+  {
+    "id": "43a5e4e1-e272-433b-a781-acfed8056d22",
+    "titulo": "teste",
+    "num_paginas": 1111,
+    "isbn": "1111111111",
+    "editora": "testeee"
+  }
+]

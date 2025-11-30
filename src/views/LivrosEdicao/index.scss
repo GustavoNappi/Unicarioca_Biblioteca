@@ -1,52 +1,200 @@
 .livrosCadastro{
     width: 100%;
+    min-height: calc(100vh - 200px);
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    padding:0px 10%;
-    font-family: Arial, Helvetica, sans-serif;
+    padding: 3rem 2rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    position: relative;
 
-    h1{
-        margin:30px;
+        .loading-state, .error-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        max-width: 600px;
+        width: 100%;
+        backdrop-filter: blur(10px);
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #DC143C;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        h2 {
+            color: #DC143C;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .retry-button, .cancel-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            margin: 0.5rem;
+            background: linear-gradient(135deg, #DC143C 0%, #B22222 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 20px rgba(220, 20, 60, 0.4);
+            }
+        }
+
+        .cancel-button {
+            background: #6c757d;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.2);
+
+            &:hover {
+                background: #5a6268;
+            }
+        }
+    }
+
+        .cadastro-container {
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 15px;
+        padding: 3rem;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        max-width: 600px;
+        width: 100%;
+        backdrop-filter: blur(10px);
+
+        h1 {
+            color: #DC143C;
+            margin-bottom: 0.5rem;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2.5rem;
+            font-size: 1rem;
+        }
     }
 
     .form-group{
         display: flex;
-        width:400px;
+        width: 100%;
         flex-direction: column;
+        margin-bottom: 1.5rem;
+
+        label{
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }      
 
         input{
-            margin:3px;
-            padding:5px;
-            height:30px;
-            font-size:12pt;
-            border-radius: 5px;
-            border: 1px solid #CCC;
-        }
-        label{
-            margin:3px;
-            font-weight: bold;
-        }      
-        
-        button{
-            margin:10px 0px;
-            width:100%;
-            height:40px;
-            color:white;
-            text-transform: uppercase;
-            font-weight: bold;
-            border:0px;
-            border-radius:5px;
-            background-color: blue;
-            cursor:pointer;
-        }
+            padding: 0.75rem 1rem;
+            height: 45px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 
-        button:hover{
-            opacity: 0.7;
+            &:focus {
+                outline: none;
+                border-color: #DC143C;
+                box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.1);
+            }
 
+            &::placeholder {
+                color: #999;
+            }
+
+            &:disabled {
+                background-color: #f5f5f5;
+                cursor: not-allowed;
+            }
         }
     }
 
-    
+    .form-actions {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+
+        button {
+            flex: 1;
+            height: 50px;
+            color: white;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+
+            &:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #DC143C 0%, #B22222 100%);
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.3);
+
+            &:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(220, 20, 60, 0.4);
+            }
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.2);
+
+            &:hover {
+                background: #5a6268;
+                transform: translateY(-2px);
+            }
+        }
+    }
 }
